@@ -1,145 +1,105 @@
-## Overview (Average → Advanced Track)
+## Overview (Coding-First: Avg → Adv → Pro)
 
-**Audience:** Systems programmer with C++/DB background, Rust ~3/10, OS basics known
-**Duration:** 3 months (≈90 days)
-**Daily Discipline:** 2–5 hrs/day, mandatory Git push
-**Outcome:** Production-grade Rust + solid kernel & systems intuition
-
----
-
-## Phase 1: Advanced Rust Problem Solving & Language Mastery (Days 1–28)
-
-**Goal:** Internalize Rust semantics (ownership, lifetimes, traits) at a systems level.
-**Problem style:** Medium–hard, implementation-heavy (not beginner algorithms).
-
-### Week 1 (1 hard problem/day)
-
-| Day | Focus                       | Tasks                             |
-| --- | --------------------------- | --------------------------------- |
-| 1   | Ownership invariants        | Implement custom Vec-like struct  |
-| 2   | Borrow checker mental model | Tree traversal with borrows       |
-| 3   | Pattern matching            | Complex enum-driven state machine |
-| 4   | Error modeling              | Result-heavy API design           |
-| 5   | Memory layout               | struct repr, padding exploration  |
-| 6   | Lifetimes (real use)        | Parser with references            |
-| 7   | Review                      | Refactor + write notes            |
-
-### Week 2 (2 problems/day)
-
-| Day | Focus                  | Tasks                       |
-| --- | ---------------------- | --------------------------- |
-| 8   | Traits as interfaces   | Polymorphic design problems |
-| 9   | Generics               | Zero-cost abstractions      |
-| 10  | Iterators internals    | Implement custom iterator   |
-| 11  | Closures               | Fn/FnMut/FnOnce edge cases  |
-| 12  | Option/Result patterns | Error propagation exercises |
-| 13  | Module boundaries      | Library-style crate design  |
-| 14  | Review                 | API cleanup, docs           |
-
-### Week 3 (3 problems/day)
-
-| Day | Focus                  | Tasks                        |
-| --- | ---------------------- | ---------------------------- |
-| 15  | Collections internals  | HashMap behavior exploration |
-| 16  | Lifetimes (advanced)   | Multiple lifetime params     |
-| 17  | Trait objects          | dyn vs generics tradeoffs    |
-| 18  | Interior mutability    | RefCell misuse scenarios     |
-| 19  | Unsafe intro           | Safe abstraction over unsafe |
-| 20  | Concurrency primitives | Thread-safe data structure   |
-| 21  | Review                 | Benchmark + optimize         |
-
-### Week 4 (5 focused exercises/day)
-
-| Day | Focus                   | Tasks                        |
-| --- | ----------------------- | ---------------------------- |
-| 22  | Unsafe Rust             | Raw pointers, aliasing rules |
-| 23  | Memory ownership        | Manual drop, MaybeUninit     |
-| 24  | Zero-cost abstractions  | Compare Rust vs C++          |
-| 25  | Error handling at scale | Custom error types           |
-| 26  | Performance tuning      | Cache-aware Rust             |
-| 27  | Mixed advanced problems | End-to-end exercises         |
-| 28  | Final review            | Rust mental model doc        |
+**Audience:** C++/DB background, Rust concepts known, execution average
+**Duration:** 90 days
+**Daily Rule:** Write code every day. No theory-only days. Always push to Git.
+**Goal:** Move execution from average → advanced → pro until you "think and speak in code".
 
 ---
 
-## Phase 2: Systems Rust & Low-Level Engineering (Days 29–50)
+## Phase 1: Rust Execution Bootcamp (Days 1–30)
 
-**Goal:** Write Rust like a systems language, not an app language.
+**Goal:** Make Rust muscle memory. Minimal theory, maximum typing.
 
-| Day   | Focus                   | Tasks                               |
-| ----- | ----------------------- | ----------------------------------- |
-| 29    | Stack vs heap           | Escape analysis                     |
-| 30    | Unsafe deep dive        | Soundness rules                     |
-| 31    | Smart pointers          | Rc/Arc internals                    |
-| 32    | Atomics                 | Memory ordering                     |
-| 33    | Locks                   | Mutex vs spinlock                   |
-| 34    | Lock-free intro         | CAS patterns                        |
-| 35    | File I/O                | mmap, low-level fs                  |
-| 36    | Process control         | fork/exec via Rust                  |
-| 37    | FFI                     | Rust ↔ C ABI                        |
-| 38    | Build artifacts         | rlib, staticlib, cdylib             |
-| 39    | Static linking          | Fully static binary                 |
-| 40    | Dynamic linking         | Plugin-style architecture           |
-| 41    | Allocators              | Custom global allocator             |
-| 42    | Async runtime internals | Poll-based model                    |
-| 43    | Testing systems code    | Fault injection                     |
-| 44    | Benchmarking            | perf, flamegraphs                   |
-| 45    | Refactor                | Library-quality code                |
-| 46    | Design review           | Architecture docs                   |
-| 47–50 | Capstone (Phase 2)      | Build high-performance Rust library |
+### Daily Pattern (fixed)
 
----
+* Implement something concrete
+* Compile, break, fix
+* Commit
 
-## Phase 3: Kernel & OS-Oriented Development (Days 51–90)
+### Week 1 (Days 1–7): Core Rust by Building
 
-**Goal:** Practical kernel and OS subsystem understanding.
+* Day 1: Custom dynamic array (very simple, safe only)
+* Day 2: Add push/pop, indexing
+* Day 3: Refactor using ownership & borrowing correctly
+* Day 4: Struct + enum based state machine
+* Day 5: Error handling with Result (no unwrap)
+* Day 6: Module split + small library crate
+* Day 7: Rewrite 1–2 earlier days cleaner
 
-### Kernel Foundations (Days 51–70)
+### Week 2 (Days 8–14): Traits, Generics, Iterators
 
-| Day | Focus               | Tasks               |
-| --- | ------------------- | ------------------- |
-| 51  | Kernel architecture | Monolithic vs micro |
-| 52  | Boot process        | x86_64 boot flow    |
-| 53  | no_std Rust         | core/alloc usage    |
-| 54  | Minimal kernel      | VGA/serial output   |
-| 55  | Memory map          | Physical frames     |
-| 56  | Paging              | Page tables         |
-| 57  | Heap allocator      | Kernel allocator    |
-| 58  | Interrupts          | IDT, ISRs           |
-| 59  | Syscalls            | ABI design          |
-| 60  | Context switching   | Save/restore state  |
-| 61  | Scheduler           | Simple round-robin  |
-| 62  | Processes           | Task abstraction    |
-| 63  | Filesystems         | VFS skeleton        |
-| 64  | Drivers             | Keyboard/timer      |
-| 65  | SMP basics          | Multi-core concepts |
-| 66  | Safety boundaries   | unsafe audit        |
-| 67  | Debugging           | QEMU, GDB           |
-| 68  | Refactor            | Kernel cleanup      |
-| 69  | Documentation       | Design notes        |
-| 70  | Review              | Stability pass      |
+* Build small generic containers
+* Implement custom iterator
+* Replace loops with iterators
+* Trait-based design (like C++ interfaces)
+* One small library-style crate by end of week
 
-### Final Mini Projects (Days 71–90)
+### Week 3 (Days 15–21): Collections, Lifetimes, Light Unsafe
 
-| Project   | Description                                         |
-| --------- | --------------------------------------------------- |
-| Project 1 | High-performance Rust library (static + dynamic)    |
-| Project 2 | Systems tool (tracer, allocator, or DB-like engine) |
-| Project 3 | Rust-based kernel or kernel subsystem               |
+* Use Vec, HashMap heavily
+* Write lifetime-heavy functions
+* Small unsafe blocks (raw pointers, ptr::read/write)
+* Wrap unsafe code safely
 
-**Daily Work (Days 71–90):**
+### Week 4 (Days 22–30): Performance-Oriented Rust
 
-* Implement feature
-* Benchmark & optimize
-* Push to Git
-* Weekly architecture notes
+* Manual memory layout experiments
+* Simple arena allocator
+* Compare Rust vs C++ style code
+* Rewrite old code with better performance
 
 ---
 
-## Final Outcome
+## Phase 2: Systems Rust in Practice (Days 31–60)
 
-* Advanced Rust fluency (unsafe, concurrency, performance)
-* Strong systems portfolio (3–4 serious projects)
-* Practical kernel experience
-* GitHub profile reflecting real engineering depth
+**Goal:** Write Rust like systems code, not application code.
+
+### Focus Areas (hands-on only)
+
+* Unsafe Rust abstractions
+* Threads, Mutex, Arc
+* Atomics (basic)
+* File I/O, mmap-style patterns
+* FFI: call 2–3 C functions
+* Static & dynamic linking (build artifacts, not theory)
+
+### Output
+
+* 2–3 system-style crates
+* One reusable low-level library
+
+---
+
+## Phase 3: Projects That Force Mastery (Days 61–90)
+
+**Goal:** Long-running coding that forces design decisions.
+
+### Project 1 (Days 61–70)
+
+* Small systems tool (CLI tracer, logger, memory tool)
+* Finish it. Do not abandon.
+
+### Project 2 (Days 71–80)
+
+* Bigger internal project (allocator, mini storage engine, job system)
+* Mix safe + unsafe Rust
+
+### Project 3 (Days 81–90)
+
+* Kernel-adjacent or no_std project
+* Minimal kernel OR kernel-style subsystem
+
+---
+
+## Execution Rules (Non‑Negotiable)
+
+* No tutorial copying
+* Code > reading
+* One repo per phase
+* Every unsafe block documented
+* Broken code is acceptable; no code is not
+
+**Final Outcome:**
+You no longer "learn Rust". You just write systems code in Rust.
 
